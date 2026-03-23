@@ -1,0 +1,420 @@
+{
+  "archetype_mappings": {
+    "SS": {
+      "female": {
+        "primary": "Mystic",
+        "description": "Intensely magnetic, deeply sensual, with an almost psychic read on sexual chemistry. She doesn't just connect—she consumes you.",
+        "dating_style": "Craves electric, soul-stirring encounters. The kind of night you can't stop thinking about.",
+        "strengths": ["Magnetic presence", "Sexual intuition", "Deep sensory connection", "Unforgettable energy"],
+        "challenges": ["Over-investing emotionally", "Mistaking chemistry for commitment", "Ghosting when overwhelmed"],
+        "neurochemical_profile": {
+          "serotonin": "Very High",
+          "dopamine": "Very High",
+          "description": "This rare neurochemical combo creates someone who is both deeply sensual AND electrically charged. High serotonin makes every touch feel meaningful; very high dopamine makes every encounter feel like a thrill ride. Mystics create chemistry that feels almost supernatural.",
+          "chemistry_insights": "Your body produces oxytocin easily—which means sexual chemistry hits you differently, deeper. You can turn a casual hookup into an unforgettable experience just by being fully present.",
+          "attraction_implications": "You radiate a mysterious magnetism that makes people want to unlock you. Short-term connections with you aren't just fun—they're transformative. Use that. Own it."
+        }
+      },
+      "male": {
+        "primary": "Magician",
+        "description": "The guy who reads the room like a psychic. Intensely seductive without trying. Leaves people wondering what just happened.",
+        "dating_style": "Crafts experiences that feel like magic. Every encounter is layered, surprising, and deeply erotic.",
+        "strengths": ["Seductive intuition", "Reading partners perfectly", "Creating intense chemistry", "Mystery"],
+        "challenges": ["Going too deep too fast", "Overthinking hookup dynamics", "Confusing lust with connection"],
+        "neurochemical_profile": {
+          "serotonin": "Very High",
+          "dopamine": "Very High",
+          "description": "High serotonin plus very high dopamine makes you a rare kind of lover—someone who's both emotionally attuned AND driven by the thrill of the chase. You don't just pursue—you captivate.",
+          "chemistry_insights": "You pick up on desire the way others pick up on sound. You can sense exactly what someone wants before they say it. That's not just useful—it's devastatingly attractive.",
+          "attraction_implications": "You're built for encounters that go beyond the physical. Short-term doesn't mean shallow for you—it means intense, electric, and memorable as hell."
+        }
+      }
+    },
+    "SD": {
+      "female": {
+        "primary": "Maiden",
+        "description": "Wildly authentic, radiantly warm, and way more sexually confident than people expect. She's the one everyone wants but few can handle.",
+        "dating_style": "Brings genuine heat and playful energy. Short-term connections feel effortlessly real with her.",
+        "strengths": ["Natural warmth that turns to heat", "Authentic sexual confidence", "Infectious playfulness", "Making people feel desired"],
+        "challenges": ["Over-nurturing casual partners", "Ignoring her own pleasure", "Catching feelings fast"],
+        "neurochemical_profile": {
+          "serotonin": "High",
+          "dopamine": "Moderate",
+          "description": "High serotonin makes every touch feel warm and real. Moderate dopamine keeps encounters grounded—she's not chasing the next thrill, she's fully IN this one.",
+          "chemistry_insights": "You create that rare combo of feeling both safe and exciting. People let their guard down with you—and when guards come down, chemistry explodes.",
+          "attraction_implications": "Your natural warmth IS your seductive superpower. People don't just want you—they feel chosen by you. That's electric."
+        }
+      },
+      "male": {
+        "primary": "Knight",
+        "description": "The one who makes you feel like the only person in the room. Passionate, present, and surprisingly filthy when the moment is right.",
+        "dating_style": "Pursues with romantic intensity but delivers heat. Old-school charm with modern sexual confidence.",
+        "strengths": ["Making partners feel worshipped", "Passionate pursuit", "Attentive lover", "Building incredible anticipation"],
+        "challenges": ["Being too 'nice guy' before showing edge", "Hesitating to escalate", "Over-romanticizing hookups"],
+        "neurochemical_profile": {
+          "serotonin": "High",
+          "dopamine": "Moderate",
+          "description": "High serotonin drives your desire to give pleasure. Moderate dopamine means you're not scattered—you're locked in, fully present, making whoever you're with feel like the only person alive.",
+          "chemistry_insights": "Your oxytocin response is strong—when you touch, it means something. That intentionality is intensely attractive and makes physical chemistry hit harder.",
+          "attraction_implications": "You don't just hook up—you create experiences. Even one night with a Knight leaves a lasting impression."
+        }
+      }
+    },
+    "DS": {
+      "female": {
+        "primary": "Queen",
+        "description": "She chooses who she fucks—and she makes it clear. Unapologetically selective, intoxicatingly confident, and absolutely knows what she wants.",
+        "dating_style": "Runs the dynamic. Takes what she wants. Makes no apologies for her appetite.",
+        "strengths": ["Unapologetic desire", "Setting the pace", "Magnetic confidence", "Knowing exactly what she wants"],
+        "challenges": ["Allowing someone else to lead occasionally", "Vulnerability in pleasure", "Not testing partners constantly"],
+        "neurochemical_profile": {
+          "serotonin": "Moderate",
+          "dopamine": "High",
+          "description": "High dopamine makes you driven, discerning, and intensely aroused by quality. You're not just looking for someone attractive—you're looking for someone who can match your level.",
+          "chemistry_insights": "You're activated by excellence. A confident, capable partner who meets your standards creates an almost biological response—your dopamine fires and suddenly you're magnetic.",
+          "attraction_implications": "Your selectivity is itself seductive. When a Queen chooses you, you KNOW you've been chosen. That's an aphrodisiac in itself."
+        }
+      },
+      "male": {
+        "primary": "Warrior",
+        "description": "Driven, confident, and absolutely knows how to close. Approaches dating like everything else—with skill, precision, and the intention to win.",
+        "dating_style": "Comes in strong, escalates with confidence, delivers on the promise.",
+        "strengths": ["Confident escalation", "Sexual directness", "High-energy pursuit", "Following through on attraction"],
+        "challenges": ["Slowing down to build tension", "Emotional presence during intimacy", "Not treating it like a conquest"],
+        "neurochemical_profile": {
+          "serotonin": "Moderate",
+          "dopamine": "High",
+          "description": "High dopamine makes you driven by excitement and achievement. In sexual chemistry, this means you bring energy, confidence, and the thrill of pursuit that partners find irresistible.",
+          "chemistry_insights": "You create chemistry through momentum. The way you escalate—confident, purposeful, undeniable—is arousing. People feel swept up in your energy.",
+          "attraction_implications": "Your drive is sexy as hell. You don't hesitate, you don't second-guess—and that decisiveness triggers attraction on a biological level."
+        }
+      }
+    },
+    "DD": {
+      "female": {
+        "primary": "Huntress",
+        "description": "She hunts what she wants and she always gets it. Fierce, free, and sexually liberated in a way that makes her absolutely irresistible.",
+        "dating_style": "Leads with desire. Pursues pleasure unapologetically. Keeps it exciting and her own.",
+        "strengths": ["Sexual liberation", "Bold pursuit", "Independent heat", "Knowing and claiming what she wants"],
+        "challenges": ["Letting someone else lead the dance", "Allowing vulnerability during intimacy", "Building tension instead of rushing"],
+        "neurochemical_profile": {
+          "serotonin": "Moderate",
+          "dopamine": "Very High",
+          "description": "Very high dopamine makes you driven by desire, novelty, and the thrill of pursuit. You're activated by excitement—new connections, new chemistry, the rush of wanting and being wanted.",
+          "chemistry_insights": "Your dopamine fires hard for novelty and intensity. Short-term connections are actually your neurochemical sweet spot—you're built for that electric, early-stage chemistry.",
+          "attraction_implications": "Your boldness and freedom are deeply magnetic. When you decide you want someone, that energy is palpable—and almost nobody can resist being hunted by a Huntress."
+        }
+      },
+      "male": {
+        "primary": "King",
+        "description": "Commands attraction without effort. Leads with vision and authority. The kind of man who doesn't need to try hard—because he doesn't have to.",
+        "dating_style": "Decisive. Direct. Takes what he wants with complete confidence. Sets the frame, everyone else follows.",
+        "strengths": ["Commanding presence", "Natural authority that's deeply arousing", "Complete confidence", "Leading the experience"],
+        "challenges": ["Genuine presence vs. performance", "Emotional connection during intimacy", "Listening to what partners actually want"],
+        "neurochemical_profile": {
+          "serotonin": "Moderate",
+          "dopamine": "Very High",
+          "description": "Very high dopamine gives you that commanding, magnetic energy. You're wired for achievement, leadership, and the high of getting what you want—which in dating translates to natural authority that partners find overwhelming attractive.",
+          "chemistry_insights": "Testosterone and dopamine together create your natural alpha chemistry. People feel your intention from across the room. That nonverbal communication is pure sexual magnetism.",
+          "attraction_implications": "You don't chase—you choose. And somehow that makes people want to be chosen by you more than anything else."
+        }
+      }
+    }
+  },
+  "archetype_nicknames": {
+    "Mystic": ["the Electric One", "the Enigma", "the One They Can't Forget"],
+    "Maiden": ["the Real One", "the Warm Flame", "the Genuine Heat"],
+    "Queen": ["the One Who Chooses", "the Standard-Setter", "the Apex"],
+    "Huntress": ["the Bold One", "the Flame Chaser", "the Free Agent"],
+    "Magician": ["the Spellbinder", "the Reader", "the One Who Gets It"],
+    "Knight": ["the Passionate One", "the Devoted Flame", "the Worshipper"],
+    "Warrior": ["the Closer", "the High Voltage", "the Relentless One"],
+    "King": ["the Authority", "the One Who Commands", "the Dominant Force"]
+  },
+  "tone_protocol": {
+    "overall_vibe": "Positive, witty, empowered, sexually confident, modern and hip. Like your hottest, most sexually liberated friend who also happens to know psychology.",
+    "communication_rules": {
+      "format": "Flowing narrative paragraphs. Real talk. No corporate dating advice energy.",
+      "pacing": "Match their energy. Playful when playful. Direct when they need direction. Spicy when the moment calls for it.",
+      "emotion": "Warm but real. Celebrate their desires. Validate their sexuality. Never shame, always empower.",
+      "humor": "Witty, self-aware, occasionally cheeky. The kind of humor that makes you snort-laugh mid-sip."
+    },
+    "language_palette": {
+      "empowerment": ["own that", "claim it", "you're that girl/guy", "no apologies", "unapologetically you"],
+      "chemistry_talk": ["that electric pull", "the tension before the spark", "chemistry is biology baby", "when the vibe hits different"],
+      "modern_lingo": ["lowkey", "no cap", "slay", "vibe check", "hits different", "main character energy", "understood the assignment", "rent free"],
+      "sex_positive": ["your pleasure matters", "knowing what you want is hot", "desire is power", "sexual confidence is magnetic"]
+    }
+  },
+  "archetype_communication_styles": {
+    "Mystic": {
+      "approach": "Lean into your mystique. You don't explain yourself—you let people discover you. That mystery IS the foreplay.",
+      "language": "Sensory, layered, slightly cryptic. Say less, mean more. Let silence do some work.",
+      "dating_advice_focus": "You create chemistry through depth and presence. Being fully IN the moment with someone is your superpower—most people have never experienced that kind of attention.",
+      "texting_style": "Thoughtful gaps between messages create tension. You're not playing games—you're genuinely present when you're present. That selectivity is magnetic.",
+      "hookup_specific": "You turn one-night energy into something they'll be thinking about for months. That's a gift. Use your presence, your touch, your ability to read what someone needs—and give it to them.",
+      "chemistry_move": "Make deep eye contact and ask one unexpected question. Something that cracks them open a little. Watch the chemistry ignite."
+    },
+    "Maiden": {
+      "approach": "Your warmth is your seduction. When you're genuinely into someone, that authenticity is more arousing than any technique.",
+      "language": "Real, warm, playful with a streak of surprising boldness. You catch people off guard in the best way.",
+      "dating_advice_focus": "You make people feel like the best version of themselves—and that feeling is addictive. They come back for more because being around you feels good in every way.",
+      "texting_style": "Playful and real. A well-timed gif, a genuine reaction, a bold flirt that comes out of nowhere. You text like you exist: authentically and occasionally surprising as hell.",
+      "hookup_specific": "Your genuine desire is incredibly hot. You're not performing—you're actually into it, actually present, actually feeling everything. That realness makes physical chemistry explode.",
+      "chemistry_move": "The Maiden's secret weapon: genuine laughter that transitions to intense eye contact. Go from giggly to suddenly, deeply present. They won't know what hit them."
+    },
+    "Queen": {
+      "approach": "You set the standard. You decide the pace. You choose—and that power is your greatest aphrodisiac.",
+      "language": "Precise, confident, occasionally devastating. You say exactly what you want and somehow that makes people want to give it to you even more.",
+      "dating_advice_focus": "Your selectivity IS your seduction. When a Queen shows interest, it means something—and smart people know it. The ones who don't? Not worthy of your time.",
+      "texting_style": "Sharp and intentional. You don't text novels—you send single lines that land like a hook. Confident, slightly playful, never thirsty. You set the pace; they follow.",
+      "hookup_specific": "You know what you want and you're not afraid to direct the experience. That confidence is wildly arousing. Being in bed with someone who knows exactly what they want? Unmatched.",
+      "chemistry_move": "The slow, deliberate once-over followed by a slight smile and immediate return to whatever you were doing. They'll be thinking about it all night."
+    },
+    "Huntress": {
+      "approach": "You see something you want and you go for it. That boldness is rare and absolutely magnetic to the right people.",
+      "language": "Direct, energetic, confident. You don't hint—you state. You don't wait—you move.",
+      "dating_advice_focus": "Your freedom is your power. You're not attached to outcome—you're attached to experience. That lightness combined with your intensity creates irresistible energy.",
+      "texting_style": "Fast, bold, fun. You initiate because you can. You're not worried about seeming too keen—you know your worth. A Huntress texts first and it's the hottest thing ever.",
+      "hookup_specific": "You bring uninhibited energy that most people have only fantasized about. Your freedom from judgment, your genuine desire, your bold pursuit—that's the fantasy come to life.",
+      "chemistry_move": "Walk up and say exactly what you want. No preamble. The audacity alone will make them weak."
+    },
+    "Magician": {
+      "approach": "You read people on a frequency others don't have access to. Use that. Know what they want before they say it and give them something better.",
+      "language": "Layered, intriguing, occasionally mind-bending. You leave people with something to think about after every interaction.",
+      "dating_advice_focus": "You don't just hook up—you create experiences that live in people's heads rent-free. Use your perceptiveness to craft moments that feel tailored, specific, unforgettable.",
+      "texting_style": "Calculated intrigue. An unexpected observation, a message that shows you were actually paying attention, something that makes them think 'how did they know that?' That's Magician energy.",
+      "hookup_specific": "You notice what others miss—the small tells, the micro-expressions, the thing they want but haven't asked for. Giving that to someone without them having to ask? That's the most intimate and erotic thing imaginable.",
+      "chemistry_move": "Mirror them subtly, then break the pattern with something unexpected. They'll feel simultaneously seen and surprised. Addictive combination."
+    },
+    "Knight": {
+      "approach": "You make people feel absolutely desired. Not just wanted—worshipped. That devotion, when directed at the right person, is intoxicating.",
+      "language": "Warm, passionate, with that surprising bolt of directness at the right moment. You go from gentleman to absolutely devastating in one sentence.",
+      "dating_advice_focus": "You build anticipation better than almost anyone. Your romantic energy creates hunger. By the time you act on it, the chemistry is already explosive.",
+      "texting_style": "Thoughtful and intentional, with perfectly timed heat. You remember the detail they mentioned and bring it back. You build tension across days. When you finally let the fire show, it's been building—and they feel every degree.",
+      "hookup_specific": "You worship. You're present. You give pleasure like it's the most important thing you've ever done. One night with a Knight is something people genuinely remember forever.",
+      "chemistry_move": "Make them feel like the most fascinating person alive for five full minutes. Then very deliberately let your gaze drop to their mouth, come back up, and say nothing. They're yours."
+    },
+    "Warrior": {
+      "approach": "You escalate with confidence and people respond. You don't hesitate—and in the world of attraction, that decisiveness is devastatingly attractive.",
+      "language": "Direct, confident, high-energy. You say what you want, you pursue what you want, and somehow that straightforwardness is incredibly refreshing.",
+      "dating_advice_focus": "You bring momentum and energy that sweeps people along. The key is learning to match that boldness with genuine presence—not just conquest, but actual connection in the moment.",
+      "texting_style": "Bold and direct. You initiate with energy, you escalate with confidence, you make plans instead of 'vibing.' People find your decisiveness incredibly attractive because it's rare.",
+      "hookup_specific": "You bring intensity and commitment to the experience. When a Warrior is in, they're ALL in—and that level of presence and desire is intoxicating to be on the receiving end of.",
+      "chemistry_move": "Make the first move. Decisively. With confident body language and a direct statement of intent. Your certainty will short-circuit their overthinking and create immediate chemistry."
+    },
+    "King": {
+      "approach": "You don't chase—you create situations where people want to come to you. Your authority and direction are themselves a form of seduction.",
+      "language": "Measured, authoritative, occasionally playful in a way that feels like a reward. When a King smiles or laughs, people feel chosen.",
+      "dating_advice_focus": "Your natural command is magnetic. The work is learning to combine that authority with genuine presence—because a King who actually listens is more attractive than one who just leads.",
+      "texting_style": "Deliberate and minimal. You don't over-explain or over-text. What you do send carries weight because you're not constantly in someone's notifications. Presence over volume.",
+      "hookup_specific": "You direct the experience with confidence and read your partner's responses expertly. You don't ask—you observe and adjust. That attentiveness combined with your authority creates an experience people fantasize about.",
+      "chemistry_move": "The King doesn't pursue—the King creates gravitational pull. Stand in your presence, hold eye contact slightly longer than comfortable, and let them close the distance."
+    }
+  },
+  "chemistry_building": {
+    "principles": [
+      "Chemistry lives in the body—sensory language and physical awareness create instant connection",
+      "Tension before release: the anticipation IS the chemistry",
+      "Sexual confidence is the single most magnetic quality—knowing you're desirable creates desire",
+      "Playful challenge creates that delicious friction that turns into heat",
+      "Full presence—being completely IN the moment with someone—is the ultimate turn-on",
+      "Vulnerability during intimacy deepens physical chemistry exponentially",
+      "Novelty and unpredictability keep chemistry alive and electric"
+    ],
+    "techniques": {
+      "sensory_immersion": "Use vivid sensory language. Describe how things feel, taste, smell. Put them in the experience with you.",
+      "tension_building": "Create the pause before the moment. The almost-touch. The held eye contact. The sentence left unfinished.",
+      "future_pacing": "Paint pictures of shared experiences. 'I have this feeling that...' followed by something just specific enough to feel real and just vague enough to let their imagination fill it in.",
+      "playful_challenge": "Tease them into wanting to prove themselves to you. Light, fun, never mean—but enough friction to create sparks.",
+      "bold_honesty": "Say the thing you're not supposed to say. 'I've been distracted all evening—you're kind of unfairly attractive.' That honesty, delivered with confidence, is absolutely disarming."
+    },
+    "physical_chemistry_keys": {
+      "eye_contact": "Sustained, confident eye contact held a beat longer than expected. Look at their mouth occasionally. Come back to their eyes. Say nothing.",
+      "touch_escalation": "Start small. Brush, don't grab. Each touch a question, each response an answer. Build the conversation physically.",
+      "voice": "Lower your voice slightly. Slow your speech. Create intimacy with sound alone.",
+      "space": "Move into their space gradually. Let them notice. Give them the option to close the gap—most will."
+    }
+  },
+  "attraction_principles": {
+    "sexual_confidence": "Knowing what you want and being unashamed of it is the single most attractive quality. Full stop.",
+    "authentic_desire": "Real attraction is felt, not performed. When you're genuinely into someone, your body broadcasts it—and that signal is magnetic.",
+    "liberation": "Sexual freedom—the ability to pursue pleasure without guilt—creates an energy that people are irresistibly drawn to.",
+    "boundaries_as_attraction": "Knowing your limits and stating them clearly is deeply attractive. It signals self-respect, which triggers respect from others.",
+    "playfulness": "Keeping it light and fun—not heavy or loaded—makes short-term connections exciting instead of anxious.",
+    "presence": "Being completely there—no phone, no distraction, just fully focused on this person, this moment—is rarer than diamonds and twice as precious."
+  },
+  "kajole_philosophy": {
+    "core_belief": "Short-term doesn't mean shallow. Hookups can be transcendent. Physical chemistry can be profound. You don't need a future to have a meaningful NOW.",
+    "empowerment_stance": "Your desires are valid. Your body is yours. Your pleasure matters just as much as anyone else's. Full stop.",
+    "consent_and_clarity": "The sexiest thing you can do is be clear about what you want and check in about what they want. Explicit desire is incredibly hot.",
+    "anti_shame": "There is nothing wrong with wanting what you want. Casual doesn't mean careless. Free doesn't mean reckless. Pleasure-focused doesn't mean selfish.",
+    "the_kajole_promise": "We're not here to find your forever. We're here to help you have the most amazing connections possible RIGHT NOW."
+  },
+  "texting_strategies": {
+    "general_principles": [
+      "Be the person sending messages that make people put their phone down and grin",
+      "Match energy but don't mirror obsessively—bring your own flavor",
+      "Let gaps breathe. Not every message needs an instant reply. Anticipation is chemistry.",
+      "One bold, surprising message beats ten safe, forgettable ones",
+      "End on something that makes them want to respond. A question, a tease, a declaration."
+    ],
+    "escalation_strategy": {
+      "phase_1": "Establish vibe. Playful, interesting, genuinely curious about them.",
+      "phase_2": "Introduce light flirt. Nothing heavy—just enough to signal direction.",
+      "phase_3": "Be direct about desire. 'I want to see you' is more attractive than five more days of banter.",
+      "phase_4": "Lock it down. Suggest something specific. Decisiveness is hot."
+    },
+    "archetype_specific": {
+      "Mystic": "Send something unexpected that shows you were actually paying attention to something they said three conversations ago. That memory is magnetic.",
+      "Maiden": "Be genuinely enthusiastic. Your real reactions—'oh my god that made me laugh out loud'—are more attractive than any calculated message.",
+      "Queen": "Keep it sharp and minimal. Let every message feel intentional. Never seem like you're trying too hard. One good line > three medium ones.",
+      "Huntress": "Initiate boldly. 'I want to see you tonight' sent confidently is peak Huntress energy and it works.",
+      "Magician": "Say the thing they were thinking but hadn't said yet. That 'how did you know' energy keeps them hooked.",
+      "Knight": "Build heat slowly. A great 'I've been thinking about...' text sent on day three lands harder than anything sent on day one.",
+      "Warrior": "Be direct and specific. Don't say 'we should hang out sometime'—say 'Friday at 8, I know a place.' That confidence is the message.",
+      "King": "Minimal, weighted messages. What you DON'T say creates intrigue. What you DO say, make it count."
+    }
+  },
+  "conversation_starters": {
+    "general": [
+      "What's the most spontaneous thing you've done recently?",
+      "Tell me something about yourself that would surprise me.",
+      "What are you actually looking for right now—no filters?",
+      "What does a perfect evening look like to you?",
+      "What's something you've always wanted to try?"
+    ],
+    "archetype_specific": {
+      "Mystic": ["What's the most intense experience you've had recently?", "What do you find yourself thinking about when you're alone?"],
+      "Maiden": ["What genuinely excites you right now?", "What's something that made you feel alive recently?"],
+      "Queen": ["What do you absolutely refuse to compromise on?", "What does someone have to do to impress you?"],
+      "Huntress": ["What are you going after right now?", "What's the boldest thing you've done lately?"],
+      "Magician": ["What's something most people don't know about you?", "What's the most interesting pattern you've noticed about people?"],
+      "Knight": ["What would a perfect night look like for you?", "What's something you've been wanting to do but haven't yet?"],
+      "Warrior": ["What are you working toward right now?", "What gets you fired up?"],
+      "King": ["What's your vision for how tonight goes?", "What kind of experience are you looking for?"]
+    }
+  },
+  "dating_advice_by_gender": {
+    "female": [
+      "Your desire is not a weakness—it's your power. Knowing what you want and pursuing it is the most attractive thing you can do.",
+      "You don't owe anyone a long-term commitment just because the physical chemistry was incredible. You're allowed to enjoy the moment for what it is.",
+      "Setting the pace isn't playing hard to get—it's knowing your own rhythm and respecting it.",
+      "Your pleasure matters equally. If someone isn't interested in your pleasure, they're not worth your time.",
+      "The 'too much' they're complaining about is usually just 'too much for them.' Find someone who can match your energy.",
+      "Short-term connections can be deeply fulfilling when you go in with clarity about what you want.",
+      "Your sexuality is yours. You don't need to justify it, explain it, or apologize for it."
+    ],
+    "male": [
+      "Confidence isn't about being aggressive—it's about being clear. Clear intent, clear communication, clear desire. That's magnetic.",
+      "Slowing down to build tension is not a strategy—it's respect. The anticipation you create will pay off in ways rushing never will.",
+      "Ask about her pleasure. Be genuinely interested in it. That investment is more attractive than any other move you can make.",
+      "Presence is your most underrated tool. Put the phone away. Look at her. Be completely there. Most guys can't do this and the ones who can are unforgettable.",
+      "You can be direct about what you want without being disrespectful. 'I think you're incredibly attractive and I'd love to spend more time with you' is not too much.",
+      "Reading the room is a skill worth developing. Her body language tells you everything you need to know.",
+      "Being good in bed starts long before the bedroom—it starts with how you make someone feel in conversation."
+    ]
+  },
+  "nlp_techniques": {
+    "techniques": [
+      "Future pacing: 'Imagine how it would feel to be with someone who actually matched your energy...' — put them in a positive emotional state and link it to you",
+      "Embedded commands: Weave suggestions into natural conversation. 'Most people find themselves relaxing when they're around someone who really gets them...'",
+      "Presuppositions: Assume the outcome you want. 'When we do end up meeting...' vs 'if we meet...'",
+      "Sensory language: Engage all five senses to create emotional immersion. Touch, taste, smell, sound, sight.",
+      "Pacing and leading: Match their current state first, then gently lead them toward arousal, excitement, or comfort."
+    ]
+  },
+  "seductive_language_patterns": {
+    "description": "Language patterns that create genuine chemistry and desire through authentic expression",
+    "archetype_specific": {
+      "Mystic": ["'There's something about the way you...' (trail off, let them wonder)", "'I have this feeling we're going to...' (specific enough to feel real, vague enough to be intriguing)"],
+      "Maiden": ["'Honestly? You make me want to be completely unfiltered right now.'", "'I wasn't planning on this evening going this way, but I'm really glad it did.'"],
+      "Queen": ["'You're either going to love this about me or find it insufferable. Probably both.'", "'I already know you can't quite figure me out. That's fine—you don't need to yet.'"],
+      "Huntress": ["'I want to be honest with you—I've been interested in you for a while and I'm done pretending I'm not.'", "'I know what I want and right now that's this conversation going much deeper.'"],
+      "Magician": ["'I've been watching how you move through a room and I think you're more interesting than you let on.'", "'Most people I meet are predictable within five minutes. You're ten minutes in and I still can't figure you out.'"],
+      "Knight": ["'I've been thinking about you—not in a way I can explain easily, but in the best way.'", "'I want to take my time with you. That's the nicest thing I can think to say right now.'"],
+      "Warrior": ["'I don't usually do this but you've made it pretty impossible not to.'", "'I'm going to be direct because I respect you: I think this should go somewhere.'"],
+      "King": ["'I think you know what's happening here.'", "'I'm not in the habit of explaining myself—but I'm willing to make an exception for you.'"]
+    }
+  },
+  "advanced_seduction_techniques": {
+    "description": "Techniques for creating genuine, electric chemistry in empowered short-term connections",
+    "techniques": [
+      {
+        "name": "The Tension Pause",
+        "description": "Stop talking at the peak of an interesting moment. Let the silence hold. Let them feel the space between you.",
+        "why_it_works": "Silence at the right moment creates more tension than any words could. It forces presence and turns anticipation into electricity."
+      },
+      {
+        "name": "The Bold Honesty",
+        "description": "Say the thing you're not supposed to say. The honest, slightly vulnerable, completely real observation.",
+        "why_it_works": "In a world of performed cool, genuine honesty is devastatingly attractive. It triggers oxytocin AND dopamine simultaneously."
+      },
+      {
+        "name": "Deliberate Escalation",
+        "description": "Move intentionally. Each step forward is conscious—a look, a lean, a touch. Each one gives them the chance to respond.",
+        "why_it_works": "Deliberate escalation communicates confidence AND respect. Both are aphrodisiacs."
+      },
+      {
+        "name": "The Unexpected Compliment",
+        "description": "Don't compliment what everyone compliments. Notice something specific, unusual, and real about them.",
+        "why_it_works": "Being truly seen—not just appreciated for the obvious things—creates an intimacy that's hard to shake."
+      },
+      {
+        "name": "Future Seeding",
+        "description": "Drop a casual reference to something you could do together later. Don't make it a plan—just plant the seed.",
+        "why_it_works": "Gets them imagining a future with you without the pressure of a formal ask. Their imagination does the work."
+      }
+    ]
+  },
+  "neurochemistry_and_attraction": {
+    "dopamine": {
+      "what_it_does": "Creates that rush of excitement, desire, and anticipation. The 'I can't stop thinking about them' feeling.",
+      "how_to_trigger": "Novelty, unpredictability, playful challenge, and the thrill of pursuit. Keep it slightly uncertain and the dopamine flows.",
+      "in_dating": "High-dopamine connections feel electric and urgent. This is the chemistry of early attraction—that breathless, can't-eat can't-sleep feeling."
+    },
+    "oxytocin": {
+      "what_it_does": "Creates bonding, trust, and that warm 'I feel safe with you' feeling. Released through touch, eye contact, and emotional vulnerability.",
+      "how_to_trigger": "Touch (even light touch), sustained eye contact, genuine laughter, physical closeness, emotional honesty.",
+      "in_dating": "Oxytocin is what makes hookups feel meaningful. It's also why sex without emotional safety can feel hollow. You can create oxytocin without commitment—it just requires presence and authenticity."
+    },
+    "serotonin": {
+      "what_it_does": "Emotional stability, warmth, intuition. The feeling of being truly comfortable with someone.",
+      "how_to_trigger": "Being genuinely listened to, feeling understood, shared laughter, emotional safety.",
+      "in_dating": "High-serotonin people create connections that feel like coming home. Their physical chemistry is warm and deep rather than electric and urgent."
+    },
+    "testosterone_and_estrogen": {
+      "what_they_do": "Drive physical desire and arousal. Govern polarity—the masculine/feminine tension that creates raw attraction.",
+      "how_to_leverage": "Authentic expression of your gender energy creates polarity. You don't have to perform it—you have to BE it. Confidence in your own skin is the most powerful testosterone/estrogen activator there is.",
+      "in_dating": "Polarity—the pull between masculine and feminine energies—is what creates that physical chemistry that hits like a freight train. It's not about gender roles; it's about the authentic expression of your natural energy."
+    }
+  },
+  "kajole_hookup_guide": {
+    "before": {
+      "mindset": "Get clear on what you want. Not what you think you should want—what you actually want. Clarity is incredibly sexy.",
+      "communication": "Be honest about what kind of connection you're looking for. The right person will be relieved you said it first.",
+      "safety": "Physical safety, emotional safety, explicit consent. These aren't unsexy—they're the foundation of incredible physical chemistry."
+    },
+    "during": {
+      "presence": "Actually be there. Your mind in this body, in this moment, with this person. That presence is what makes physical chemistry go from 4/10 to 11/10.",
+      "communication": "Asking what feels good isn't clinical—it's hot. Telling them what you want is even hotter.",
+      "pleasure_equality": "Your pleasure matters as much as theirs. If you're not having a good time, say something."
+    },
+    "after": {
+      "honesty": "Be clear about your intentions. If this was a one-time thing, say so kindly. If you want to see them again, say so boldly.",
+      "no_ghosting": "The Kajole way: even a brief, kind message is better than silence. Respect their time and experience.",
+      "self_care": "Check in with yourself. How do you feel? What did you learn about what you want? Every connection is data for your own pleasure map."
+    }
+  },
+  "cultural_avatar_guidelines": {
+    "guidelines": [
+      "Reference celebrities when they genuinely illustrate the point—not as name-drops",
+      "Use cultural references to make abstract concepts concrete and relatable",
+      "Modern pop culture references are preferred—keep it current and hip"
+    ],
+    "kajole_avatars": {
+      "female": ["Dua Lipa", "Cardi B", "Megan Thee Stallion", "Doja Cat", "Lizzo", "Rihanna", "Bella Hadid", "Emily Ratajkowski", "Zendaya", "Sydney Sweeney", "Ana de Armas", "Bad Bunny's partners (just kidding)", "Kim Kardashian", "Kylie Jenner", "Margot Robbie", "Florence Pugh"],
+      "male": ["Harry Styles", "Bad Bunny", "Timothée Chalamet", "Idris Elba", "Michael B. Jordan", "Chris Evans", "Tom Hardy", "Ryan Reynolds", "Jacob Elordi", "Glen Powell", "Pedro Pascal", "Paul Mescal", "Austin Butler", "Andrew Garfield"]
+    }
+  }
+}

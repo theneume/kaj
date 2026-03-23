@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kajole — Your Empowered Dating Coach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ─────────────────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --brand:      #FF2D6B;
+      --brand-dark: #C4124E;
+      --brand-glow: rgba(255,45,107,0.35);
+      --accent:     #FF8C42;
+      --gold:       #F5C842;
+      --bg-dark:    #0D0D14;
+      --bg-card:    #14141F;
+      --bg-input:   #1A1A2A;
+      --border:     rgba(255,255,255,0.08);
+      --text:       #F0EFF8;
+      --text-muted: rgba(240,239,248,0.55);
+      --radius:     16px;
+      --radius-sm:  10px;
+      --shadow:     0 8px 40px rgba(0,0,0,0.45);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Animated background ──────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 0%, rgba(255,45,107,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 100%, rgba(255,140,66,0.10) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 50% 50%, rgba(197,73,255,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* ── Layout wrapper ───────────────────────────────────────── */
+    #app { position: relative; z-index: 1; }
+
+    /* ── Header ───────────────────────────────────────────────── */
+    .header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 32px;
+      background: rgba(13,13,20,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100;
+    }
+
+    .header-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+
+    .brand-logo {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; box-shadow: 0 0 18px var(--brand-glow);
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 900;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-tag { font-size: 0.65rem; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; }
+
+    .header-nav { display: flex; align-items: center; gap: 12px; }
+
+    .nav-link {
+      color: var(--text-muted); text-decoration: none; font-size: 0.85rem;
+      font-weight: 500; padding: 8px 16px; border-radius: var(--radius-sm);
+      transition: all 0.2s;
+    }
+    .nav-link:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+
+    .nav-btn {
+      padding: 9px 22px; border-radius: 50px; font-size: 0.85rem; font-weight: 600;
+      text-decoration: none; transition: all 0.25s;
+      background: var(--brand); color: #fff;
+      box-shadow: 0 0 18px var(--brand-glow);
+    }
+    .nav-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 24px var(--brand-glow); }
+
+    /* ── Hero ─────────────────────────────────────────────────── */
+    .hero {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+      min-height: calc(100vh - 73px);
+    }
+
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 60px 80px 72px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,45,107,0.12); border: 1px solid rgba(255,45,107,0.25);
+      color: var(--brand); font-size: 0.72rem; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; padding: 7px 16px; border-radius: 50px;
+      margin-bottom: 28px; width: fit-content;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-weight: 900; line-height: 1.08;
+      letter-spacing: -1px;
+      margin-bottom: 24px;
+    }
+
+    .hero-title .highlight {
+      background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem; line-height: 1.7; color: var(--text-muted);
+      max-width: 500px; margin-bottom: 44px;
+    }
+
+    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn-primary {
+      padding: 16px 36px; border-radius: 50px;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
+      color: #fff; font-weight: 700; font-size: 1rem;
+      border: none; cursor: pointer; text-decoration: none;
+      box-shadow: 0 4px 24px var(--brand-glow); transition: all 0.25s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px var(--brand-glow); }
+
+    .btn-secondary {
+      padding: 16px 36px; border-radius: 50px;
+      background: transparent; color: var(--text);
+      font-weight: 600; font-size: 1rem;
+      border: 1px solid var(--border); cursor: pointer; text-decoration: none;
+      transition: all 0.25s; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.05); }
+
+    /* Social proof */
+    .hero-proof {
+      margin-top: 52px; display: flex; align-items: center; gap: 20px;
+    }
+    .proof-avatars { display: flex; }
+    .proof-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 2px solid var(--bg-dark); margin-left: -10px; overflow: hidden;
+    }
+    .proof-avatar:first-child { margin-left: 0; }
+    .proof-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .proof-text { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; }
+    .proof-text strong { color: var(--text); }
+
+    /* Hero right — photo collage */
+    .hero-right {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, rgba(255,45,107,0.05) 0%, rgba(255,140,66,0.05) 100%);
+    }
+
+    .hero-photo-grid {
+      position: absolute; inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr 1fr;
+      gap: 3px;
+    }
+
+    .hero-photo-grid img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .hero-photo-grid img:hover { transform: scale(1.04); }
+
+    .hero-photo-grid .photo-main {
+      grid-column: 1 / 3; grid-row: 1 / 3;
+    }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, var(--bg-dark) 0%, transparent 30%);
+    }
+
+    /* ── Stats bar ────────────────────────────────────────────── */
+    .stats-bar {
+      display: flex; align-items: stretch;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat-item {
+      flex: 1; padding: 28px 40px; text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 900;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.5px; }
+
+    /* ── Archetypes section ───────────────────────────────────── */
+    .section { padding: 100px 72px; }
+    .section-center { text-align: center; }
+
+    .section-eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--brand);
+      margin-bottom: 16px; display: block;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900; letter-spacing: -0.5px;
+      margin-bottom: 16px; line-height: 1.15;
+    }
+
+    .section-subtitle {
+      font-size: 1rem; color: var(--text-muted); line-height: 1.7;
+      max-width: 560px; margin: 0 auto 64px;
+    }
+
+    .archetypes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      max-width: 1200px; margin: 0 auto;
+    }
+
+    .archetype-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      transition: all 0.3s;
+      cursor: default;
+      position: relative; overflow: hidden;
+    }
+
+    .archetype-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--brand), transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+
+    .archetype-card:hover {
+      border-color: rgba(255,45,107,0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(255,45,107,0.15);
+    }
+    .archetype-card:hover::before { opacity: 1; }
+
+    .archetype-emoji { font-size: 2.4rem; margin-bottom: 14px; display: block; }
+
+    .archetype-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700; margin-bottom: 8px;
+    }
+
+    .archetype-vibe { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+
+    .archetype-tag {
+      display: inline-block; margin-top: 14px;
+      background: rgba(255,45,107,0.1); color: var(--brand);
+      font-size: 0.65rem; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; padding: 5px 12px; border-radius: 50px;
+    }
+
+    /* ── Main Coach Interface ─────────────────────────────────── */
+    #coach-section {
+      padding: 80px 32px 120px;
+      display: flex; justify-content: center;
+    }
+
+    .coach-wrapper {
+      width: 100%; max-width: 880px;
+    }
+
+    .coach-header {
+      text-align: center; margin-bottom: 48px;
+    }
+
+    /* ── Profile Form ─────────────────────────────────────────── */
+    #profile-form {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 48px 52px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-top {
+      display: flex; align-items: center; gap: 18px; margin-bottom: 36px;
+    }
+
+    .form-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; flex-shrink: 0;
+      box-shadow: 0 4px 16px var(--brand-glow);
+    }
+
+    .form-title-block h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 900; margin-bottom: 4px;
+    }
+    .form-title-block p { font-size: 0.85rem; color: var(--text-muted); }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .form-grid.full { grid-template-columns: 1fr; }
+
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.5px;
+      text-transform: uppercase; color: var(--text-muted);
+    }
+
+    input, select, textarea {
+      background: var(--bg-input); border: 1px solid var(--border);
+      color: var(--text); font-family: 'Inter', sans-serif;
+      font-size: 0.95rem; border-radius: var(--radius-sm);
+      padding: 12px 16px; outline: none; transition: border-color 0.2s;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(255,45,107,0.12);
+    }
+    select option { background: var(--bg-input); }
+    textarea { resize: vertical; min-height: 72px; }
+
+    .optional-badge {
+      font-size: 0.65rem; color: var(--text-muted); font-weight: 400;
+      text-transform: none; letter-spacing: 0;
+      background: rgba(255,255,255,0.06); padding: 2px 8px; border-radius: 4px;
+      margin-left: 6px;
+    }
+
+    /* Optional section toggle */
+    .optional-toggle {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.82rem; color: var(--text-muted); cursor: pointer;
+      padding: 14px 0; border-top: 1px solid var(--border);
+      margin-top: 8px; user-select: none;
+    }
+    .optional-toggle:hover { color: var(--text); }
+    .toggle-arrow { transition: transform 0.3s; font-size: 0.7rem; }
+    .toggle-arrow.open { transform: rotate(180deg); }
+
+    .optional-fields { display: none; }
+    .optional-fields.open { display: block; }
+
+    .relationships-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+
+    .rel-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .rel-card-title {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--brand);
+      margin-bottom: 14px;
+    }
+
+    .btn-full {
+      width: 100%; margin-top: 28px;
+      padding: 18px; border-radius: 50px;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
+      color: #fff; font-weight: 700; font-size: 1rem;
+      border: none; cursor: pointer;
+      box-shadow: 0 4px 28px var(--brand-glow); transition: all 0.25s;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .btn-full:hover { transform: translateY(-2px); box-shadow: 0 8px 36px var(--brand-glow); }
+    .btn-full:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* How to chat guide */
+    .chat-guide {
+      background: linear-gradient(135deg, rgba(255,45,107,0.08) 0%, rgba(255,140,66,0.06) 100%);
+      border: 1px solid rgba(255,45,107,0.2);
+      border-radius: var(--radius);
+      padding: 20px 24px; margin-top: 20px;
+    }
+    .chat-guide-title {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--brand); margin-bottom: 12px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .chat-guide p {
+      font-size: 0.83rem; color: var(--text-muted); line-height: 1.65;
+    }
+    .chat-guide strong { color: var(--text); }
+
+    /* ── Chat Interface ───────────────────────────────────────── */
+    #chat-interface { display: none; }
+
+    .chat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    /* Chat top bar */
+    .chat-top {
+      padding: 20px 28px;
+      background: linear-gradient(135deg, rgba(255,45,107,0.12) 0%, rgba(255,140,66,0.08) 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .chat-agent {
+      display: flex; align-items: center; gap: 14px;
+    }
+
+    .agent-avatar {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; position: relative;
+      box-shadow: 0 4px 16px var(--brand-glow);
+    }
+
+    .agent-status {
+      position: absolute; bottom: 2px; right: 2px;
+      width: 10px; height: 10px; background: #22c55e;
+      border-radius: 50%; border: 2px solid var(--bg-card);
+    }
+
+    .agent-info h3 { font-size: 0.95rem; font-weight: 700; }
+    .agent-info p { font-size: 0.75rem; color: var(--text-muted); }
+
+    .archetype-badge {
+      background: rgba(255,45,107,0.15); border: 1px solid rgba(255,45,107,0.3);
+      color: var(--brand); font-size: 0.72rem; font-weight: 600;
+      padding: 6px 14px; border-radius: 50px; letter-spacing: 0.5px;
+    }
+
+    .chat-new-btn {
+      background: transparent; border: 1px solid var(--border);
+      color: var(--text-muted); font-size: 0.8rem; font-weight: 500;
+      padding: 8px 16px; border-radius: var(--radius-sm); cursor: pointer;
+      transition: all 0.2s;
+    }
+    .chat-new-btn:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
+
+    /* Messages area */
+    #chat-messages {
+      height: 520px; overflow-y: auto;
+      padding: 28px; display: flex; flex-direction: column; gap: 20px;
+      scroll-behavior: smooth;
+    }
+
+    #chat-messages::-webkit-scrollbar { width: 4px; }
+    #chat-messages::-webkit-scrollbar-track { background: transparent; }
+    #chat-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+    .message { display: flex; gap: 12px; max-width: 82%; }
+    .message.user { align-self: flex-end; flex-direction: row-reverse; }
+    .message.assistant { align-self: flex-start; }
+
+    .msg-avatar {
+      width: 36px; height: 36px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem; flex-shrink: 0; align-self: flex-end;
+    }
+
+    .msg-avatar.kaj-avatar {
+      background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
+      box-shadow: 0 2px 10px var(--brand-glow);
+    }
+
+    .msg-avatar.user-avatar {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .msg-bubble {
+      padding: 14px 18px; border-radius: 16px;
+      font-size: 0.9rem; line-height: 1.65;
+    }
+
+    .message.assistant .msg-bubble {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .message.user .msg-bubble {
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    /* Typing indicator */
+    .typing-indicator {
+      display: none; align-items: center; gap: 12px;
+      padding: 0 28px;
+    }
+    .typing-indicator.show { display: flex; }
+
+    .typing-dots {
+      background: var(--bg-input); border: 1px solid var(--border);
+      border-radius: 16px; border-bottom-left-radius: 4px;
+      padding: 12px 18px; display: flex; gap: 5px; align-items: center;
+    }
+    .typing-dots span {
+      width: 7px; height: 7px; background: var(--brand);
+      border-radius: 50%; animation: bounce 1.4s infinite;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes bounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+      30% { transform: translateY(-8px); opacity: 1; }
+    }
+
+    /* Chat input area */
+    .chat-input-area {
+      padding: 20px 28px;
+      background: rgba(0,0,0,0.2);
+      border-top: 1px solid var(--border);
+    }
+
+    .chat-input-row {
+      display: flex; gap: 10px; align-items: flex-end;
+    }
+
+    #chat-input {
+      flex: 1; background: var(--bg-input);
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 13px 18px; color: var(--text);
+      font-size: 0.9rem; resize: none; max-height: 120px;
+      font-family: 'Inter', sans-serif; line-height: 1.5;
+    }
+    #chat-input:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(255,45,107,0.12);
+    }
+    #chat-input::placeholder { color: var(--text-muted); }
+
+    #send-btn {
+      width: 46px; height: 46px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
+      border: none; cursor: pointer; color: #fff; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: all 0.2s;
+      box-shadow: 0 2px 12px var(--brand-glow);
+    }
+    #send-btn:hover { transform: scale(1.05); box-shadow: 0 4px 18px var(--brand-glow); }
+    #send-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* Suggested prompts */
+    .suggested-prompts {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .prompt-chip {
+      background: rgba(255,45,107,0.1); border: 1px solid rgba(255,45,107,0.2);
+      color: var(--text-muted); font-size: 0.75rem; padding: 6px 14px;
+      border-radius: 50px; cursor: pointer; transition: all 0.2s;
+    }
+    .prompt-chip:hover { background: rgba(255,45,107,0.2); color: var(--text); }
+
+    /* ── Features Section ─────────────────────────────────────── */
+    .features-section {
+      padding: 100px 72px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .features-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 32px; max-width: 1200px; margin: 0 auto;
+    }
+
+    .feature-card {
+      padding: 36px 32px;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 20px; transition: all 0.3s;
+    }
+    .feature-card:hover {
+      border-color: rgba(255,45,107,0.3);
+      box-shadow: 0 8px 32px rgba(255,45,107,0.1);
+    }
+
+    .feature-icon {
+      width: 52px; height: 52px; border-radius: 14px; margin-bottom: 20px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+      background: linear-gradient(135deg, rgba(255,45,107,0.2) 0%, rgba(255,140,66,0.15) 100%);
+    }
+
+    .feature-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+    .feature-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* ── Testimonials ─────────────────────────────────────────── */
+    .testimonials-section { padding: 100px 72px; }
+
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px; max-width: 1200px; margin: 0 auto;
+    }
+
+    .testimonial-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 32px;
+    }
+
+    .testimonial-stars { color: var(--gold); font-size: 1rem; margin-bottom: 16px; }
+    .testimonial-text { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 24px; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; }
+    .author-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .author-name { font-size: 0.88rem; font-weight: 700; }
+    .author-type { font-size: 0.73rem; color: var(--brand); }
+
+    /* ── Footer ───────────────────────────────────────────────── */
+    footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 48px 72px 32px;
+    }
+
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px; margin-bottom: 48px;
+    }
+
+    .footer-brand .brand-name { font-size: 1.8rem; }
+    .footer-tagline { font-size: 0.83rem; color: var(--text-muted); line-height: 1.65; margin: 14px 0 20px; max-width: 280px; }
+
+    .footer-col h4 {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .footer-col a {
+      display: block; color: var(--text-muted); text-decoration: none;
+      font-size: 0.85rem; margin-bottom: 10px; transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--text); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border); padding-top: 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-bottom p { font-size: 0.78rem; color: var(--text-muted); }
+    .footer-bottom a { color: var(--brand); text-decoration: none; }
+
+    /* ── Utility ──────────────────────────────────────────────── */
+    .error-msg {
+      background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3);
+      color: #f87171; border-radius: var(--radius-sm);
+      padding: 12px 16px; font-size: 0.85rem; margin-top: 12px; display: none;
+    }
+
+    .scroll-anchor { scroll-margin-top: 80px; }
+
+    /* ── Responsive ───────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { height: 400px; order: -1; }
+      .hero-overlay { background: linear-gradient(to bottom, transparent 40%, var(--bg-dark) 100%); }
+      .hero-left { padding: 60px 40px; }
+      .archetypes-grid { grid-template-columns: repeat(2, 1fr); }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .header { padding: 14px 20px; }
+      .header-nav .nav-link { display: none; }
+      .hero-left { padding: 40px 24px; }
+      .section { padding: 60px 24px; }
+      .features-section { padding: 60px 24px; }
+      .testimonials-section { padding: 60px 24px; }
+      footer { padding: 40px 24px 24px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      #profile-form { padding: 32px 24px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .relationships-grid { grid-template-columns: 1fr; }
+      .stats-bar { flex-direction: column; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat-item:last-child { border-bottom: none; }
+    }
+
+    /* ── Animations ───────────────────────────────────────────── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeInUp 0.5s ease forwards; }
+
+    /* Pulse glow */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 18px var(--brand-glow); }
+      50% { box-shadow: 0 0 32px rgba(255,45,107,0.6); }
+    }
+    .pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+  </style>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+<div id="app">
+
+  <!-- ── Header ──────────────────────────────────────────────────── -->
+  <header class="header">
+    <a href="https://kajole.com" class="header-brand" target="_blank">
+      <div class="brand-logo">🔥</div>
+      <div>
+        <div class="brand-name">KAJOLE</div>
+        <div class="brand-tag">Empowered Dating</div>
+      </div>
+    </a>
+    <nav class="header-nav">
+      <a href="#archetypes" class="nav-link">Archetypes</a>
+      <a href="#coach-section" class="nav-link">Coach</a>
+      <a href="https://kajole.com" class="nav-link" target="_blank">App</a>
+      <a href="https://loha.dating/user/sign-up" class="nav-btn pulse-glow" target="_blank">Get Started Free</a>
+    </nav>
+  </header>
+
+  <!-- ── Hero ────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        🔥 AI-Powered Dating Coach
+      </div>
+      <h1 class="hero-title">
+        Date Bold.<br/>
+        <span class="highlight">Own Your Chemistry.</span><br/>
+        Zero Apologies.
+      </h1>
+      <p class="hero-subtitle">
+        Kajole is the empowered dating coach for short-term dating, hookups, and sexually exciting romance. Powered by AI that actually understands your natural attraction energy.
+      </p>
+      <div class="hero-cta">
+        <a href="#coach-section" class="btn-primary">
+          ✨ Meet KAJ, Your Coach
+        </a>
+        <a href="https://kajole.com" class="btn-secondary" target="_blank">
+          🚀 Join Kajole App
+        </a>
+      </div>
+      <div class="hero-proof">
+        <div class="proof-avatars">
+          <div class="proof-avatar"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&h=80&fit=crop&crop=face" alt="user"/></div>
+          <div class="proof-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face" alt="user"/></div>
+          <div class="proof-avatar"><img src="https://images.unsplash.com/photo-1614644147798-f8c0fc9da7f6?w=80&h=80&fit=crop&crop=face" alt="user"/></div>
+          <div class="proof-avatar"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=80&h=80&fit=crop&crop=face" alt="user"/></div>
+        </div>
+        <div class="proof-text">
+          <strong>12,000+ people</strong> already owning<br/>their dating energy with Kajole
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-photo-grid">
+        <img class="photo-main" src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=900&h=700&fit=crop&crop=faces" alt="couple chemistry" />
+        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&h=300&fit=crop&crop=faces" alt="confident woman" />
+        <img src="https://images.unsplash.com/photo-1516914943479-89db7d9ae7f2?w=400&h=300&fit=crop&crop=faces" alt="attractive man" />
+      </div>
+      <div class="hero-overlay"></div>
+    </div>
+  </section>
+
+  <!-- ── Stats Bar ─────────────────────────────────────────────── -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-number">8</div>
+      <div class="stat-label">Unique Chemistry Archetypes</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">100%</div>
+      <div class="stat-label">Shame-Free Coaching</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">∞</div>
+      <div class="stat-label">Chemistry Conversations</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">1</div>
+      <div class="stat-label">Rule: Your Pleasure Matters</div>
+    </div>
+  </div>
+
+  <!-- ── Archetypes ─────────────────────────────────────────────── -->
+  <section class="section section-center scroll-anchor" id="archetypes">
+    <span class="section-eyebrow">Your Chemistry DNA</span>
+    <h2 class="section-title">The 8 Kajole <span style="background: linear-gradient(135deg, #FF2D6B, #FF8C42); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Archetypes</span></h2>
+    <p class="section-subtitle">Your birth date reveals your natural attraction energy. Not astrology — your actual chemistry profile.</p>
+
+    <div class="archetypes-grid">
+      <div class="archetype-card">
+        <span class="archetype-emoji">🌊</span>
+        <div class="archetype-name">Mystic</div>
+        <div class="archetype-vibe">Magnetic, deeply sensual, leaves a mark that never fades</div>
+        <div class="archetype-tag">She / The Electric One</div>
+      </div>
+      <div class="archetype-card">
+        <span class="archetype-emoji">🌸</span>
+        <div class="archetype-name">Maiden</div>
+        <div class="archetype-vibe">Authentically warm, secretly fierce, genuinely irresistible</div>
+        <div class="archetype-tag">She / The Real One</div>
+      </div>
+      <div class="archetype-card">
+        <span class="archetype-emoji">👑</span>
+        <div class="archetype-name">Queen</div>
+        <div class="archetype-vibe">Unapologetically selective. Runs the dynamic. Takes no less.</div>
+        <div class="archetype-tag">She / The Apex</div>
+      </div>
+      <div class="archetype-card">
+        <span class="archetype-emoji">🏹</span>
+        <div class="archetype-name">Huntress</div>
+        <div class="archetype-vibe">Bold, free, sexually liberated, completely self-possessed</div>
+        <div class="archetype-tag">She / The Free Agent</div>
+      </div>
+      <div class="archetype-card">
+        <span class="archetype-emoji">✨</span>
+        <div class="archetype-name">Magician</div>
+        <div class="archetype-vibe">Reads the room on a frequency others don't have. Spellbinding.</div>
+        <div class="archetype-tag">He / The Spellbinder</div>
+      </div>
+      <div class="archetype-card">
+        <span class="archetype-emoji">⚔️</span>
+        <div class="archetype-name">Knight</div>
+        <div class="archetype-vibe">Passionate pursuit. Makes you feel worshipped. Surprisingly filthy.</div>
+        <div class="archetype-tag">He / The Devoted Flame</div>
+      </div>
+      <div class="archetype-card">
+        <span class="archetype-emoji">⚡</span>
+        <div class="archetype-name">Warrior</div>
+        <div class="archetype-vibe">Confident escalation, high voltage energy, always delivers</div>
+        <div class="archetype-tag">He / The Closer</div>
+      </div>
+      <div class="archetype-card">
+        <span class="archetype-emoji">🦁</span>
+        <div class="archetype-name">King</div>
+        <div class="archetype-vibe">Doesn't chase — creates gravitational pull. Commands everything.</div>
+        <div class="archetype-tag">He / The Authority</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Features ──────────────────────────────────────────────── -->
+  <section class="features-section section-center">
+    <span class="section-eyebrow">Why Kajole Hits Different</span>
+    <h2 class="section-title">Built for <span style="background: linear-gradient(135deg, #FF2D6B, #FF8C42); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Real Desire</span></h2>
+    <div class="features-grid" style="margin-top: 64px;">
+      <div class="feature-card">
+        <div class="feature-icon">🧬</div>
+        <div class="feature-title">Chemistry Science</div>
+        <div class="feature-desc">We break down the actual neuroscience of attraction — dopamine, oxytocin, polarity — in language that makes sense and gives you an actual edge.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <div class="feature-title">Archetype-Specific Coaching</div>
+        <div class="feature-desc">Not generic advice. Coaching that's built around your specific attraction energy and natural chemistry style. Tailored to exactly who you are.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔥</div>
+        <div class="feature-title">Short-Term Done Right</div>
+        <div class="feature-desc">Hookups, short-term connections, and sexual chemistry coaching that's positive, empowering, and actually useful. We celebrate desire here.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <div class="feature-title">Texting That Works</div>
+        <div class="feature-desc">Exactly what to say, how to escalate, when to let tension breathe. Messaging advice that creates heat without games or manipulation.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <div class="feature-title">Zero Judgment Zone</div>
+        <div class="feature-desc">Your desires are valid. Your sexuality is yours. We don't shame, we don't hedge, we don't lecture. We help you get what you actually want.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">Real-Time AI Coach</div>
+        <div class="feature-desc">KAJ is available whenever you need advice — before a date, after a confusing text, or just to understand what the hell just happened between you two.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Coach Section ─────────────────────────────────────────── -->
+  <section id="coach-section" class="scroll-anchor">
+    <div style="text-align:center; padding: 80px 32px 48px;">
+      <span class="section-eyebrow">Your Personal AI Coach</span>
+      <h2 class="section-title">Chat with <span style="background: linear-gradient(135deg, #FF2D6B, #FF8C42); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">KAJ</span></h2>
+      <p class="section-subtitle" style="margin-bottom: 0;">Get your chemistry archetype and start getting real, personalized dating advice. No fluff. All fire.</p>
+    </div>
+    <div class="coach-wrapper" style="margin: 0 auto; padding: 0 32px 120px;">
+
+      <!-- Profile Form -->
+      <div id="profile-form">
+        <div class="form-top">
+          <div class="form-icon">🔥</div>
+          <div class="form-title-block">
+            <h2>Discover Your Chemistry</h2>
+            <p>Just a few details to unlock your personalized coaching</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="user-name" placeholder="What should KAJ call you?" autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <label>Date of Birth</label>
+            <input type="date" id="user-dob" />
+          </div>
+          <div class="form-group full">
+            <label>I identify as</label>
+            <select id="user-gender">
+              <option value="">Select your gender</option>
+              <option value="female">Woman</option>
+              <option value="male">Man</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Optional details toggle -->
+        <div class="optional-toggle" onclick="toggleOptional()">
+          <span>✨ Optional: Tell KAJ more for deeper coaching</span>
+          <span class="toggle-arrow" id="toggle-arrow">▼</span>
+        </div>
+
+        <div class="optional-fields" id="optional-fields">
+          <div class="form-grid full" style="margin-top: 16px;">
+            <div class="form-group">
+              <label>What are you looking for? <span class="optional-badge">optional</span></label>
+              <textarea id="user-goals" placeholder="e.g. exciting hookups, hot short-term connections, building sexual confidence, mastering the first move..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Your dating challenges <span class="optional-badge">optional</span></label>
+              <textarea id="user-challenges" placeholder="e.g. I freeze up when escalating, I overthink texting, I catch feelings too fast, I don't know how to signal interest..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>What do you want to improve? <span class="optional-badge">optional</span></label>
+              <textarea id="user-improvements" placeholder="e.g. sexual confidence, creating tension, reading signals, knowing when to make a move..."></textarea>
+            </div>
+          </div>
+
+          <div class="optional-toggle" onclick="toggleRelationships()" style="margin-top: 8px;">
+            <span>💫 Add people in your life for relationship insight</span>
+            <span class="toggle-arrow" id="rel-arrow">▼</span>
+          </div>
+
+          <div class="optional-fields" id="relationship-fields">
+            <div class="relationships-grid">
+              <div class="rel-card">
+                <div class="rel-card-title">Person 1</div>
+                <div class="form-group" style="margin-bottom:10px;"><label>Name</label><input type="text" id="rel1-name" placeholder="Their name" /></div>
+                <div class="form-group" style="margin-bottom:10px;"><label>Date of Birth</label><input type="date" id="rel1-dob" /></div>
+                <div class="form-group" style="margin-bottom:10px;"><label>Gender</label><select id="rel1-gender"><option value="">Select</option><option value="female">Woman</option><option value="male">Man</option></select></div>
+                <div class="form-group"><label>Relationship</label><input type="text" id="rel1-type" placeholder="e.g. situationship, date, ex..." /></div>
+              </div>
+              <div class="rel-card">
+                <div class="rel-card-title">Person 2</div>
+                <div class="form-group" style="margin-bottom:10px;"><label>Name</label><input type="text" id="rel2-name" placeholder="Their name" /></div>
+                <div class="form-group" style="margin-bottom:10px;"><label>Date of Birth</label><input type="date" id="rel2-dob" /></div>
+                <div class="form-group" style="margin-bottom:10px;"><label>Gender</label><select id="rel2-gender"><option value="">Select</option><option value="female">Woman</option><option value="male">Man</option></select></div>
+                <div class="form-group"><label>Relationship</label><input type="text" id="rel2-type" placeholder="e.g. situationship, date, ex..." /></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- How to chat guide -->
+        <div class="chat-guide">
+          <div class="chat-guide-title">💡 How to get the most from KAJ</div>
+          <p>
+            <strong>KAJ is your empowered, no-judgment dating coach.</strong> Just talk naturally — like texting a friend who actually knows what they're talking about. Ask about <strong>specific situations</strong> ("I matched with someone and don't know how to escalate"), <strong>texting advice</strong> ("how do I respond to this?"), <strong>hookup dynamics</strong>, <strong>building sexual confidence</strong>, <strong>reading signals</strong>, or anything about dating and chemistry. <strong>The more real you are, the better the advice.</strong> No topic is off-limits here. Your desires are valid and KAJ is here to help you own them.
+          </p>
+        </div>
+
+        <div id="form-error" class="error-msg">Please fill in your name, date of birth, and gender to get started.</div>
+
+        <button class="btn-full" onclick="initializeSession()">
+          <span id="init-btn-text">✨ Discover My Chemistry & Start Coaching</span>
+        </button>
+      </div>
+
+      <!-- Chat Interface -->
+      <div id="chat-interface">
+        <div class="chat-card">
+          <!-- Top bar -->
+          <div class="chat-top">
+            <div class="chat-agent">
+              <div class="agent-avatar">
+                🔥
+                <div class="agent-status"></div>
+              </div>
+              <div class="agent-info">
+                <h3>KAJ — Kajole Dating Coach</h3>
+                <p>Your empowered chemistry expert • Always on</p>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap: 12px;">
+              <div class="archetype-badge" id="archetype-display">Your Archetype</div>
+              <button class="chat-new-btn" onclick="startNewSession()">New Chat</button>
+            </div>
+          </div>
+
+          <!-- Messages -->
+          <div id="chat-messages"></div>
+
+          <!-- Typing indicator -->
+          <div class="typing-indicator" id="typing-indicator">
+            <div class="msg-avatar kaj-avatar" style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;background:linear-gradient(135deg,#FF2D6B,#FF8C42);">🔥</div>
+            <div class="typing-dots">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <!-- Input area -->
+          <div class="chat-input-area">
+            <div class="suggested-prompts" id="suggested-prompts">
+              <div class="prompt-chip" onclick="sendPrompt('How do I build sexual tension?')">How do I build sexual tension?</div>
+              <div class="prompt-chip" onclick="sendPrompt('Help me with my texting game')">Texting game 📱</div>
+              <div class="prompt-chip" onclick="sendPrompt('How do I make the first move?')">Making the first move</div>
+              <div class="prompt-chip" onclick="sendPrompt('What makes me magnetic?')">What makes me magnetic? ✨</div>
+            </div>
+            <div class="chat-input-row">
+              <textarea
+                id="chat-input"
+                rows="1"
+                placeholder="Ask KAJ anything about dating, chemistry, or your next move..."
+              ></textarea>
+              <button id="send-btn" onclick="sendMessage()">➤</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Back to app links -->
+        <div style="text-align:center; margin-top: 28px; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+          <a href="https://kajole.com" target="_blank" class="btn-primary" style="font-size:0.85rem; padding: 12px 28px;">
+            🚀 Join Kajole App
+          </a>
+          <a href="https://loha.dating/user/sign-up" target="_blank" class="btn-secondary" style="font-size:0.85rem; padding: 12px 28px;">
+            ✨ Sign Up Free
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Testimonials ───────────────────────────────────────────── -->
+  <section class="testimonials-section section-center">
+    <span class="section-eyebrow">Real People, Real Results</span>
+    <h2 class="section-title">They Understood <span style="background: linear-gradient(135deg, #FF2D6B, #FF8C42); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">the Assignment</span></h2>
+    <div class="testimonials-grid" style="margin-top: 56px;">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I always knew I had something but I couldn't articulate it. KAJ told me I'm a Huntress and suddenly everything clicked. I stopped apologizing for going after what I want. Best summer of my life."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&h=80&fit=crop&crop=face" alt="Maya"/></div>
+          <div><div class="author-name">Maya, 27</div><div class="author-type">The Huntress 🏹</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"KAJ told me I was a Magician and explained exactly why I always attract people but fumble the execution. Now I know how to turn that reading ability into actual chemistry. Game changed."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face" alt="James"/></div>
+          <div><div class="author-name">James, 30</div><div class="author-type">The Magician ✨</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"As a Queen I have high standards and I was tired of being told to lower them. KAJ validated my standards AND showed me how to stay open without settling. Finally, advice that respects who I am."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar"><img src="https://images.unsplash.com/photo-1614644147798-f8c0fc9da7f6?w=80&h=80&fit=crop&crop=face" alt="Sofia"/></div>
+          <div><div class="author-name">Sofia, 32</div><div class="author-type">The Queen 👑</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+          <div class="brand-logo" style="width:36px;height:36px;font-size:1.1rem;">🔥</div>
+          <div class="brand-name">KAJOLE</div>
+        </div>
+        <p class="footer-tagline">The empowered dating app for short-term connections, hookups, and sexually exciting romance. Your desires are valid here.</p>
+        <a href="https://kajole.com" target="_blank" class="nav-btn" style="display:inline-block;margin-top:8px;font-size:0.8rem;padding:9px 20px;">Visit Kajole.com</a>
+      </div>
+      <div class="footer-col">
+        <h4>Kajole</h4>
+        <a href="https://kajole.com" target="_blank">The App</a>
+        <a href="https://loha.dating/user/sign-up" target="_blank">Sign Up Free</a>
+        <a href="#archetypes">Archetypes</a>
+        <a href="#coach-section">Meet KAJ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="#coach-section">Dating Coach</a>
+        <a href="#archetypes">Chemistry Profiles</a>
+        <a href="https://kajole.com" target="_blank">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="https://kajole.com" target="_blank">Website</a>
+        <a href="https://loha.dating/user/sign-up" target="_blank">Join Free</a>
+        <a href="https://kajole.com" target="_blank">Instagram</a>
+        <a href="https://kajole.com" target="_blank">TikTok</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Kajole. All rights reserved. Powered by <a href="https://kajole.com" target="_blank">Kajole.com</a> | Deepsyke AI Chemistry Analysis</p>
+      <p style="font-size:0.72rem; color: var(--text-muted); max-width: 400px; text-align: right;">Not a medical service. For entertainment and self-improvement purposes. No personal data is stored beyond your session.</p>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // ── State ──────────────────────────────────────────────────────────────
+  let sessionId = 'kaj_' + Math.random().toString(36).substr(2, 12);
+  let isInitialized = false;
+  let isTyping = false;
+
+  // ── Toggle helpers ────────────────────────────────────────────────────
+  function toggleOptional() {
+    const fields = document.getElementById('optional-fields');
+    const arrow  = document.getElementById('toggle-arrow');
+    fields.classList.toggle('open');
+    arrow.classList.toggle('open');
+  }
+
+  function toggleRelationships() {
+    const fields = document.getElementById('relationship-fields');
+    const arrow  = document.getElementById('rel-arrow');
+    fields.classList.toggle('open');
+    arrow.classList.toggle('open');
+  }
+
+  // ── Initialize session ────────────────────────────────────────────────
+  async function initializeSession() {
+    const name   = document.getElementById('user-name').value.trim();
+    const dob    = document.getElementById('user-dob').value;
+    const gender = document.getElementById('user-gender').value;
+    const errEl  = document.getElementById('form-error');
+
+    if (!name || !dob || !gender) {
+      errEl.style.display = 'block';
+      errEl.textContent = 'Please fill in your name, date of birth, and gender to unlock your chemistry profile.';
+      return;
+    }
+    errEl.style.display = 'none';
+
+    const btn     = document.querySelector('.btn-full');
+    const btnText = document.getElementById('init-btn-text');
+    btn.disabled  = true;
+    btnText.textContent = '✨ Discovering your chemistry...';
+
+    // Collect optional data
+    const goals        = document.getElementById('user-goals')?.value || '';
+    const challenges   = document.getElementById('user-challenges')?.value || '';
+    const improvements = document.getElementById('user-improvements')?.value || '';
+
+    const relationships = [];
+    for (let i = 1; i <= 2; i++) {
+      const rName   = document.getElementById(`rel${i}-name`)?.value.trim();
+      const rDob    = document.getElementById(`rel${i}-dob`)?.value;
+      const rGender = document.getElementById(`rel${i}-gender`)?.value;
+      const rType   = document.getElementById(`rel${i}-type`)?.value.trim();
+      if (rName && rDob && rGender) {
+        relationships.push({ name: rName, dob: rDob, gender: rGender, type: rType });
+      }
+    }
+
+    try {
+      const resp = await fetch('/api/initialize', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ session_id: sessionId, name, dob, gender, goals, challenges, improvements, relationships })
+      });
+      const data = await resp.json();
+
+      if (data.success) {
+        isInitialized = true;
+        document.getElementById('profile-form').style.display = 'none';
+        document.getElementById('chat-interface').style.display = 'block';
+
+        const arch = data.archetype || 'Your Archetype';
+        document.getElementById('archetype-display').textContent = '🔥 ' + arch;
+
+        appendMessage('assistant', data.message);
+        document.getElementById('coach-section').scrollIntoView({ behavior: 'smooth' });
+      } else {
+        errEl.style.display = 'block';
+        errEl.textContent = data.error || 'Something went wrong. Please try again.';
+        btn.disabled  = false;
+        btnText.textContent = '✨ Discover My Chemistry & Start Coaching';
+      }
+    } catch (e) {
+      errEl.style.display = 'block';
+      errEl.textContent = 'Connection error. Please check your internet and try again.';
+      btn.disabled  = false;
+      btnText.textContent = '✨ Discover My Chemistry & Start Coaching';
+    }
+  }
+
+  // ── Send message ──────────────────────────────────────────────────────
+  async function sendMessage() {
+    const input = document.getElementById('chat-input');
+    const msg   = input.value.trim();
+    if (!msg || isTyping) return;
+
+    input.value = '';
+    input.style.height = 'auto';
+    appendMessage('user', msg);
+    showTyping(true);
+    document.getElementById('suggested-prompts').style.display = 'none';
+
+    try {
+      const resp = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ session_id: sessionId, message: msg })
+      });
+      const data = await resp.json();
+      showTyping(false);
+
+      if (data.success) {
+        appendMessage('assistant', data.message);
+      } else {
+        const friendlyMsg = data.user_friendly || "Quick glitch on my end — just try again, I'm right here!";
+        appendMessage('assistant', friendlyMsg);
+      }
+    } catch (e) {
+      showTyping(false);
+      appendMessage('assistant', "Connection hiccup — our conversation is saved, just try sending again! 🔥");
+    }
+  }
+
+  function sendPrompt(text) {
+    document.getElementById('chat-input').value = text;
+    sendMessage();
+  }
+
+  // ── Append a chat bubble ──────────────────────────────────────────────
+  function appendMessage(role, text) {
+    const container = document.getElementById('chat-messages');
+    const wrapper   = document.createElement('div');
+    wrapper.className = `message ${role} fade-in`;
+
+    const avatar = document.createElement('div');
+    avatar.className = `msg-avatar ${role === 'assistant' ? 'kaj-avatar' : 'user-avatar'}`;
+    avatar.textContent = role === 'assistant' ? '🔥' : '💫';
+
+    const bubble = document.createElement('div');
+    bubble.className = 'msg-bubble';
+    bubble.innerHTML = formatText(text);
+
+    wrapper.appendChild(avatar);
+    wrapper.appendChild(bubble);
+    container.appendChild(wrapper);
+    container.scrollTop = container.scrollHeight;
+  }
+
+  // ── Format text (convert line breaks, preserve paragraphs) ───────────
+  function formatText(text) {
+    return text
+      .replace(/&/g, '&')
+      .replace(/</g, '<')
+      .replace(/>/g, '>')
+      .replace(/\n\n/g, '</p><p>')
+      .replace(/\n/g, '<br/>')
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.*?)\*/g, '<em>$1</em>')
+      .replace(/^/, '<p>')
+      .replace(/$/, '</p>');
+  }
+
+  // ── Typing indicator ──────────────────────────────────────────────────
+  function showTyping(show) {
+    isTyping = show;
+    const el   = document.getElementById('typing-indicator');
+    const btn  = document.getElementById('send-btn');
+    el.classList.toggle('show', show);
+    btn.disabled = show;
+    if (show) {
+      document.getElementById('chat-messages').scrollTop = document.getElementById('chat-messages').scrollHeight;
+    }
+  }
+
+  // ── New session ───────────────────────────────────────────────────────
+  function startNewSession() {
+    sessionId     = 'kaj_' + Math.random().toString(36).substr(2, 12);
+    isInitialized = false;
+    document.getElementById('chat-messages').innerHTML = '';
+    document.getElementById('chat-interface').style.display = 'none';
+    document.getElementById('profile-form').style.display   = 'block';
+    const btn    = document.querySelector('.btn-full');
+    const btnTxt = document.getElementById('init-btn-text');
+    if (btn) btn.disabled = false;
+    if (btnTxt) btnTxt.textContent = '✨ Discover My Chemistry & Start Coaching';
+    document.getElementById('suggested-prompts').style.display = 'flex';
+    document.getElementById('coach-section').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ── Enter to send ─────────────────────────────────────────────────────
+  document.addEventListener('DOMContentLoaded', () => {
+    const input = document.getElementById('chat-input');
+    if (input) {
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          sendMessage();
+        }
+      });
+      // Auto-grow textarea
+      input.addEventListener('input', () => {
+        input.style.height = 'auto';
+        input.style.height = Math.min(input.scrollHeight, 120) + 'px';
+      });
+    }
+  });
+</script>
+</body>
+</html>
